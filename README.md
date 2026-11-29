@@ -6,6 +6,11 @@
 
 Мета — від ручного керування до утримання курсу і швидкості (PID) і автономного руху.
 
+> **Є дві версії катера.** Усе нижче на `main` — **перша версія** (один мотор + серво-кермо).
+> **Друга версія** — два мотори без керма, поворот різницею тяги; вона в гілці
+> [`popovka`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/popovka),
+> див. [«Друга версія катера»](#друга-версія-катера-2-мотори-гілка-popovka).
+
 **Команда КВН:** Владислав Ткачук, Назар Рожко, Захар Колодчак, Матвій Піх.
 
 ## Стан проєкту
@@ -34,6 +39,7 @@
 | **Симуляція** | [`simulation/`](simulation) | [`simulation`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/simulation) | Gazebo Sim 8 + ROS 2 Jazzy: модель катера, EKF, PID, маршрути, результати | ✅ готова |
 | **Допоміжний софт** | [`check_servo/`](check_servo), [`kater_rc_old/`](kater_rc_old), [`schedular/`](schedular) | [`software`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/software) | тест серво, стара прошивка ручного керування, планувальник задач | 📦 архів і тести |
 | **Експерименти** | [`imu_test/`](imu_test), [`EXPERIMENTS.md`](EXPERIMENTS.md) | [`experiment`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/experiment) | тести IMU і GPS: дрейф гіро, калібрування, EKF гіро + GPS; код і дані | ✅ результати є |
+| **Друга версія катера** | — | [`popovka`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/popovka) | `soft/` — прошивка на 2 мотори, тестові прошивки сенсорів; `hard/` — розпіновка, підключення, список компонентів | 🔧 мотори перевірено, керування з пульта працює |
 | **Залізо** | — | [`hardware`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/hardware) | перша прошивка серво + мотор, інструкції (прив'язка пульта, LSM9DS1) | ⏳ плата ще не розведена |
 
 ### Прошивка: `firmware/`, `tools/`, `docs/`
@@ -85,7 +91,33 @@
 | `motor_servo/docs/LSM9DS1.pdf` | документація на IMU |
 | `Instructione_bind/bind_elrs_tx12.pdf` | як прив'язати пульт TX12 до приймача |
 
-## Результати
+## Друга версія катера: 2 мотори (гілка `popovka`)
+
+Концепт змінився: замість одного мотора і серво-керма в потоці повітря тепер **два безщіткові мотори з
+повітряними пропелерами**, а катер повертає **різницею тяги** лівого й правого (як танк). Серво більше немає.
+Першу версію не відкидаємо: її прошивка, PID, лог, калібрування компаса і результати заїздів лишаються на `main`
+і будуть переноситись у другу версію.
+
+| | Перша версія (`main`) | Друга версія ([`popovka`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/popovka)) |
+|---|---|---|
+| Тяга | 1 мотор + 1 ESC | 2 мотори, 2 ESC Skywalker 40A V2 (тільки вперед) |
+| Поворот | серво RDS3115, кермо в потоці повітря | різниця тяги: лівий = газ + кермо, правий = газ − кермо |
+| Пульт | TX12, ELRS / CRSF | без змін |
+| IMU, GPS | FXOS8700 + FXAS21002, NEO-6M | ті самі (GPS новий), піни I2C і GPS переставлені |
+| Прошивка | повна: режими, PID, лог у flash, консоль | поки проста: ручне керування, trim, читання IMU |
+
+Що вже є: обидва мотори з пульта, trim і мінімальні оберти кожного мотора налаштовані на стенді у воді.
+Далі — лог у flash, утримання курсу по гіро (PID), калібрування компаса, GPS.
+
+| Папка в `popovka` | Що всередині |
+|---|---|
+| [`soft/`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/tree/popovka/soft) | прошивка на 2 мотори, тестові прошивки сенсорів, монітор порту |
+| [`hard/README.md`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/blob/popovka/hard/README.md) | розпіновка ESP32-S3 і схема підключення |
+| [`hard/COMPONENTS.md`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/blob/popovka/hard/COMPONENTS.md) | усі модулі, чіпи, мотори і ESC |
+
+Моделі моторів, пропелерів, батарею і фото додамо пізніше.
+
+## Результати (перша версія)
 
 ### PID утримання курсу на воді
 
