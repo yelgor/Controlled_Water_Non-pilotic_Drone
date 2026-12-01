@@ -40,11 +40,13 @@ constexpr int CRSF_RX_PIN = 18;    // сюди йде TX приймача
 constexpr int CRSF_TX_PIN = 17;    // сюди йде RX приймача
 constexpr int IMU_SDA_PIN = 9;     // IMU FXOS8700 (0x1F) + FXAS21002 (0x21)
 constexpr int IMU_SCL_PIN = 8;
+constexpr int GPS_RX_PIN  = 16;    // сюди йде TX GPS (2026-12-01, програмно - дроти не міняли)
+constexpr int GPS_TX_PIN  = 15;    // сюди йде RX GPS; 9600 бод, модуль шле $GN... (мульти-GNSS)
 
 // --- Канали пульта (нумерація як на пульті, з 1) ---
 constexpr int  CH_STEER = 1;       // правий стік X
 constexpr int  CH_THR   = 3;       // лівий стік Y
-constexpr bool STEER_REVERSE = false;   // true, якщо катер повертає не в той бік
+constexpr bool STEER_REVERSE = true;    // true, якщо катер повертає не в той бік
 
 // --- ESC ---
 constexpr int MOTOR_STOP_US = 1000;

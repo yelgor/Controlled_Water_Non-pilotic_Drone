@@ -1,11 +1,11 @@
 // Перевірка сенсорів катера без основної прошивки.
 // IMU: FXOS8700 (0x1F) + FXAS21002 (0x21) на I2C SDA 9 / SCL 8 (скан пробує обидва порядки).
-// GPS NEO-6M: TX GPS -> GPIO 15, RX GPS <- GPIO 16, 9600 бод.
+// GPS NEO-6M: TX GPS -> GPIO 16, RX GPS <- GPIO 15, 9600 бод.
 // Друкує раз на 0.5 с: акселерометр (g), компас (uT), гіро (°/с) і статистику GPS.
 #include <Arduino.h>
 #include <Wire.h>
 
-constexpr int SDA_PIN = 9, SCL_PIN = 8, GPS_RX = 15, GPS_TX = 16;
+constexpr int SDA_PIN = 9, SCL_PIN = 8, GPS_RX = 16, GPS_TX = 15;
 constexpr uint8_t FXOS = 0x1F, FXAS = 0x21;
 
 int rd(uint8_t a, uint8_t r) {
