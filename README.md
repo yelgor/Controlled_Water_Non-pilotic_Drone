@@ -164,7 +164,7 @@
 
 **Тому повернулись до IMU.** Курс з гіро і компаса (фільтр Калмана) є завжди, без пропусків, і з ним
 PID тримає курс з похибкою **близько 2°** у найкращому заїзді. Повний опис спроби з камерою, фото маркерів і
-траєкторії — у [](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/blob/popovka/docs/LOCALIZATION_CAMERA.md) (гілка ).
+траєкторії — у [`docs/LOCALIZATION_CAMERA.md`](https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone/blob/popovka/docs/LOCALIZATION_CAMERA.md) (гілка `popovka`).
 
 ### Що з'ясували
 
