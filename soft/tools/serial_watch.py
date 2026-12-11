@@ -1,14 +1,18 @@
-import serial, re, time, sys, os
-log = open(sys.argv[1], 'a'); cmdf = sys.argv[2]
+import serial, re, time, sys, os, glob
+log = open(sys.argv[1], 'a'); cmdf = sys.argv[2]; port = sys.argv[3] if len(sys.argv) > 3 else None   # без порту - перший /dev/ttyACM*, що є (номер міняється при перепідключенні)
 pat = re.compile(r"link:(\S+)\s+(\S+) \| газ CH3=\s*(\d+) кермо CH1=\s*(\d+) \| L=\s*(\d+) R=\s*(\d+).*поворот\s+([-+\d.]+)°/с кут\s+([-+\d]+)° компас\s+(\d+)°")
 last_state=None; last_emit=0; last_yaw=None; was_err=False
 while True:
     try:
-        s = serial.Serial('/dev/ttyACM0', 115200, timeout=0.3)
+        # dtr/rts = False ДО відкриття: інакше ESP32-S3 перезавантажується при кожному відкритті порту,
+        # а після перезавантаження монітор відкриває порт знову - і так по колу.
+        s = serial.Serial(); s.port = port or (sorted(glob.glob('/dev/ttyACM*')) or ['/dev/ttyACM0'])[0]
+        s.baudrate, s.timeout, s.dtr, s.rts = 115200, 0.3, False, False
+        s.open()
         if was_err: print('плата знову підключена', flush=True); was_err=False
         while True:
             if os.path.exists(cmdf) and os.path.getsize(cmdf):
-                c=open(cmdf).read(); open(cmdf,'w').close(); s.write((c.strip()+"\n").encode()); print("-> sent:", c.strip(), flush=True)
+                c=open(cmdf).read(); open(cmdf,'w').close(); s.write(("\n"+c.strip()+"\n").encode()); print("-> sent:", c.strip(), flush=True)  # "\n" спершу - прибирає сміття в буфері плати
             line = s.readline().decode(errors='replace').strip()
             if not line: continue
             log.write(line+"\n"); log.flush()
