@@ -28,7 +28,7 @@
 | `../tools/serial_watch.py` | монітор порту: пише лог і показує тільки зміни стану |
 | `../tools/sensor_scan/`, `i2c_scan/`, `imu_gps_check/` | тестові прошивки IMU і GPS |
 | `../tools/pin_probe/`, `gps_baud/`, `gps_find/` | пошук сигналу GPS по пінах і швидкостях |
-| `../tools/servo_test/` | серво з пульта (для першої версії) |
+| `../tools/servo_test/` | серво з пульта (для першого катера) |
 
 ## Збірка, прошивка, логи
 

@@ -1,53 +1,53 @@
 # Controlled Water Non-pilotic Drone
 
 Водний безпілотний катер на ESP32-S3: від ручного керування з пульта до автоматичного утримання курсу,
-розвороту й повернення. У репозиторії — прошивки двох версій катера, симуляція, експерименти з сенсорами
+розвороту й повернення. У репозиторії — три наші катери, симуляція, експерименти з сенсорами
 і результати тестів на воді, на льоду й у басейні.
 
-> **In English.** An autonomous surface boat built on ESP32-S3 by a student team. We went through two hull and propulsion
-> concepts (an air propeller steered by a servo, then twin underwater propellers with differential thrust), wrote the
+> **In English.** An autonomous surface boat built on ESP32-S3 by a student team. We built three craft: an air-propeller
+> boat for a lake, an ice sled after the lake froze, and a twin-propeller boat with differential thrust for a pool. We wrote the
 > firmware with PID heading hold and Kalman-filtered heading, simulated the boat in Gazebo + ROS 2, and tested it
 > on a lake, on ice and in a pool. Best heading hold: 2.2° mean error over a 6 s run.
 
 **Команда КВН:** Владислав Ткачук, Назар Рожко, Захар Колодчак, Матвій Піх.
 
-| Перша версія: 1 мотор + серво | Друга версія: 2 мотори |
-|---|---|
-| ![Перша версія катера](docs/img/boat_v1.png) | ![Друга версія катера](docs/img/boat_v2.png) |
-| Серво повертає мотор з повітряним пропелером; їздила по воді й по льоду | Гребні гвинти під водою, поворот різницею тяги |
-| [`v1-airboat/`](v1-airboat) | [`v2-popovka/`](v2-popovka) |
+## Історія в трьох актах
 
-## Як розвивався проєкт
+| [Акт 1. Озеро](1-lake-boat) | [Акт 2. Льодовка](2-ice-boat) | [Акт 3. Басейн](3-pool-boat) |
+|---|---|---|
+| ![Перший катер](1-lake-boat/docs/img/boat.jpg) | ![Льодовка](2-ice-boat/img/ice_test.jpg) | ![Поповка](3-pool-boat/docs/img/boat.png) |
+| Повітряний пропелер, який повертає серво | Та сама схема в новому корпусі для льоду | Два гвинти під водою, поворот різницею тяги |
 
-1. **Ручне керування.** Перша прошивка: серво й мотор з пульта через ELRS, без GPS та IMU ([`archive/`](archive)).
-2. **Симуляція.** Модель катера в Gazebo, на якій відпрацювали фільтр Калмана і PID ([`simulation/`](simulation)).
-3. **Сенсори.** Перевірили, наскільки точні IMU і GPS окремо та разом ([`experiments/imu-gps/`](experiments/imu-gps)).
-4. **Перша версія на воді.** GPS, компас, запис логів і PID, який тримає курс ([`v1-airboat/`](v1-airboat)).
-5. **Льодовка.** Озеро замерзло, тож першу версію почали ганяти по льоду. Вона їхала, але
-   погано поверталась й не приходила туди, куди мала ([результат](v1-airboat/README.md#заїзд-по-льоду)).
-6. **Друга версія («поповка»).** Два мотори з гвинтами під водою замість пропелера й серво. Тестували в басейні
-   ([`v2-popovka/`](v2-popovka)).
-7. **Локалізація камерою.** Пробували визначати позицію в басейні за маркерами ArUco, але відклали
-   ([`experiments/camera-localization/`](experiments/camera-localization)).
+**Акт 1. Перший катер.** Почали з ручного керування з пульта, потім додали GPS, компас, запис логів
+і PID, який тримає курс. Тестували на озері. Далі планували автоповернення, але озеро замерзло.
+
+**Акт 2. Льодовка.** Зробили корпус, який ковзає по льоду. Маршрут вона проїхала, але датчики накопичили велику похибку,
+а через інерцію нею було важко керувати.
+
+**Акт 3. «Поповка».** Перейшли в басейн і змінили схему руху: два мотори з гвинтами під водою. Тут найкраще запрацював PID,
+з'явились розворот на 180° і автоповернення. Пробували також визначати позицію
+[камерою за маркерами ArUco](experiments/camera-localization), але відклали.
+
+Паралельно робили [симуляцію в Gazebo](simulation) і [тести IMU та GPS](experiments/imu-gps).
 
 ## Результати
 
 | Що | Результат |
 |---|---|
-| **Утримання курсу, друга версія** | ✅ найкращий заїзд: помилка в середньому **2,2°** за 6 с, зазвичай 6–11° |
-| Утримання курсу, перша версія | ✅ працює на воді, стала похибка ~10° (лише P-регулятор) |
+| **Утримання курсу, поповка (басейн)** | ✅ найкращий заїзд: помилка в середньому **2,2°** за 6 с, зазвичай 6–11° |
+| Утримання курсу, перший катер (озеро) | ✅ працює, стала похибка ~10° (лише P-регулятор) |
 | Розворот на 180° | ⚠️ розвертається, але докручує за інерцією до ~230° |
 | Автоповернення по записаному маршруту | ⚠️ неточно: помилка курсу 23–57° |
 | Фільтр Калмана (IMU + GPS) на записах | ✅ 6–8 м відхилення проти 20–53 м для самого IMU |
 | Локалізація камерою | ❌ на екрані 1,5 см, але в басейні катер не видно 71–76 % часу |
 
-![Найкраще утримання курсу](v2-popovka/docs/img/hold_best.png)
+![Найкраще утримання курсу](3-pool-boat/docs/img/hold_best.png)
 
-*Друга версія в басейні. Зелені смуги — режим утримання: курс (синій) лежить на заданому (помаранчевий пунктир).*
+*Поповка в басейні. Зелені смуги — режим утримання: курс (синій) лежить на заданому (помаранчевий пунктир).*
 
-| Басейн для тестів | Траєкторії першої версії на воді |
+| Басейн для тестів | Траєкторії першого катера на озері |
 |---|---|
-| ![Басейн](v2-popovka/docs/img/pool.jpg) | ![Траєкторії заїздів](v1-airboat/docs/img/tracks/all_runs.png) |
+| ![Басейн](3-pool-boat/docs/img/pool.jpg) | ![Траєкторії заїздів](1-lake-boat/docs/img/tracks/all_runs.png) |
 
 ## Що ми зрозуміли
 
@@ -63,15 +63,16 @@
 
 | Папка | Що всередині |
 |---|---|
-| [`v1-airboat/`](v1-airboat) | перша версія: прошивка з тестами, скрипти для логів, документація |
-| [`v2-popovka/`](v2-popovka) | друга версія: прошивка, скрипти, розпіновка й компоненти |
+| [`1-lake-boat/`](1-lake-boat) | Акт 1: прошивка з тестами, скрипти для логів, документація |
+| [`2-ice-boat/`](2-ice-boat) | Акт 2: льодовка, фото й результат тесту |
+| [`3-pool-boat/`](3-pool-boat) | Акт 3: прошивка, скрипти, електрична схема й компоненти |
 | [`simulation/`](simulation) | Gazebo Sim 8 + ROS 2 Jazzy: модель, EKF, PID, маршрути, результати |
 | [`experiments/`](experiments) | тести IMU і GPS, локалізація камерою |
 | [`archive/`](archive) | ранні прошивки й тести |
-| [`docs/`](docs) | фото катерів, [прив'язка пульта TX12 до приймача ELRS](docs/bind_elrs_tx12.pdf) |
+| [`docs/`](docs) | [прив'язка пульта TX12 до приймача ELRS](docs/bind_elrs_tx12.pdf) |
 
-Детальний опис системи: [`project-overview-for-report.md`](v1-airboat/docs/project-overview-for-report.md) (перша версія)
-і [`v2-popovka/README.md`](v2-popovka/README.md) (друга).
+Детальний опис системи: [`project-overview-for-report.md`](1-lake-boat/docs/project-overview-for-report.md) (перший катер)
+і [`3-pool-boat/README.md`](3-pool-boat/README.md) (поповка).
 
 ## Технології
 
@@ -83,12 +84,12 @@ ESP32-S3, C++ (Arduino, PlatformIO, FreeRTOS), Python, Gazebo Sim 8, ROS 2 Jazzy
 git clone https://github.com/yelgor/Controlled_Water_Non-pilotic_Drone.git
 cd Controlled_Water_Non-pilotic_Drone
 
-# друга версія
-cd v2-popovka/firmware
+# поповка (басейн)
+cd 3-pool-boat/firmware
 pio run -e esp32-s3-devkitc-1 -t upload
 
-# перша версія
-cd ../../v1-airboat/firmware
+# перший катер (озеро)
+cd ../../1-lake-boat/firmware
 pio test -e native             # тести на ПК
 pio run -e esp32s3 -t upload
 ```

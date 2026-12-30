@@ -48,4 +48,4 @@ python3 tools/gps_imu_drive.py data/imu_..._drive.csv --dropout 60,20
 ## Увага: піни GPS
 
 Тут GPS підключений як `PIN_GPS_RX = 15`, `PIN_GPS_TX = 16`. В основній прошивці
-(`v1-airboat/firmware/include/config.h`) навпаки: RX 16, TX 15 — так зібраний катер.
+(`1-lake-boat/firmware/include/config.h`) навпаки: RX 16, TX 15 — так зібраний катер.
