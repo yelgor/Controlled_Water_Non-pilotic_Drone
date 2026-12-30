@@ -1,4 +1,6 @@
-# imu_test — тести IMU і GPS
+# Тести IMU і GPS
+
+← [Головна сторінка проєкту](../../README.md) · результати з графіками — [`RESULTS.md`](RESULTS.md)
 
 Перевіряли, наскільки точно IMU і GPS тримають курс і положення, щоб вибрати датчики
 і підхід для навігації катера.
@@ -46,4 +48,4 @@ python3 tools/gps_imu_drive.py data/imu_..._drive.csv --dropout 60,20
 ## Увага: піни GPS
 
 Тут GPS підключений як `PIN_GPS_RX = 15`, `PIN_GPS_TX = 16`. В основній прошивці
-(`feature/pid-control`, `firmware/include/config.h`) навпаки: RX 16, TX 15 — так зібраний катер.
+(`v1-airboat/firmware/include/config.h`) навпаки: RX 16, TX 15 — так зібраний катер.

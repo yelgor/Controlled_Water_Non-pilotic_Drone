@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Калібрування компаса (магнітометра IMU) катера по USB.
 
-Працює з основною прошивкою катера (гілка feature/pid-control, firmware/):
+Працює з основною прошивкою катера (v1-airboat/firmware/):
 керує консольними командами `cal start` / `cal stop` / `save`, які вже є в прошивці.
 
     python3 tools/calib_imu.py                    # порт знайде сам, крутити 60 с
@@ -101,7 +101,7 @@ def main() -> int:
 
         st = cmd(s, "status")
         if not st:
-            print("Плата мовчить. Це прошивка катера (feature/pid-control)? Швидкість 115200?")
+            print("Плата мовчить. Це прошивка катера (v1-airboat/firmware)? Швидкість 115200?")
             return 1
         print("\n".join("  " + l for l in st))
         if any("компас: НЕМА" in l for l in st):
