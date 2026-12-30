@@ -1,0 +1,27 @@
+# ros_gz_bridge: Gazebo <-> ROS 2
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# Сили двох гвинтів + течія + пориви вітру (рахує scripts/pool_boat/pv_actuator.py), прикладаються до base_link, система координат світу
+- ros_topic_name: "/pool_boat/wrench"
+  gz_topic_name: "/world/water_pool_boat/wrench/persistent"
+  ros_type_name: "ros_gz_interfaces/msg/EntityWrench"
+  gz_type_name: "gz.msgs.EntityWrench"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/pool_boat/wrench_clear"
+  gz_topic_name: "/world/water_pool_boat/wrench/clear"
+  ros_type_name: "ros_gz_interfaces/msg/Entity"
+  gz_type_name: "gz.msgs.Entity"
+  direction: ROS_TO_GZ
+
+# Ground truth (без шуму) - еталон для оцінки фільтра Калмана
+- ros_topic_name: "/pool_boat/odom_gt"
+  gz_topic_name: "/model/pool_boat/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+

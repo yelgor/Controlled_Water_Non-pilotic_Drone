@@ -1,0 +1,82 @@
+<?xml version="1.0" ?>
+<!--
+  Басейновий катер (друга версія катера): круглий плоскодонний корпус з pool_boat.stl, два гребні гвинти під водою.
+  Система координат: X - вперед (ніс), Y - ліворуч, Z - вгору. Початок base_link = ЦЕНТР МАС
+  (тоді сили рушіїв з ApplyLinkWrench і демпфування Hydrodynamics прикладаються однозначно).
+
+  Від центра мас: дно корпусу на z = -0.030, центр корпусу в плані на x = +0.020 (мотори на кормі зсувають ЦМ назад).
+  Числа - з scripts/pool_boat/pv_model.py (маса 1.30 кг - ПРИПУЩЕННЯ, зважити).
+
+  Рушіїв у SDF немає: сили двох гвинтів рахує scripts/pool_boat/pv_actuator.py і прикладає через ApplyLinkWrench
+  (топік /world/water_pool_boat/wrench/persistent), там же течія і пориви вітру.
+-->
+<sdf version="1.9">
+  <model name="pool_boat">
+
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>1.30</mass>
+        <inertia>
+          <ixx>0.0060</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0065</iyy><iyz>0</iyz>
+          <izz>0.0120</izz>
+        </inertia>
+      </inertial>
+
+      <!-- STL у мм, ніс по +Y STL -> повертаємо на -90°; точка STL (550, 372.5, -12.8) мм (центр дна) -> (0.020, 0, -0.030) -->
+      <visual name="hull_visual">
+        <pose>-0.3525 0.550 -0.0172 0 0 -1.5708</pose>
+        <geometry>
+          <mesh>
+            <uri>model://pool_boat/meshes/pool_boat.stl</uri>
+            <scale>0.001 0.001 0.001</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.85 0.55 0.15 1</ambient>
+          <diffuse>0.95 0.65 0.2 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+
+      <!-- Колізії = об'єм для плавучості: 3x3 коробки 72x72x70 мм. Площа ватерлінії 467 см^2 (у STL ~580), зате осадка
+           та сама, що дає pv_hull.py для 1.3 кг: 27.9 мм (STL має закруглене днище). Змінив масу - перерахуй сторону:
+           a = sqrt(M / (1000 * T * 9)), T - з pv_hull.py.
+           Кілька коробок, а не одна: graded buoyancy в gz-sim 8 дає відновлювальний момент лише так. -->
+      <collision name="b_aft_left"><pose>-0.072 0.072 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_aft_mid"><pose>-0.072 0 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_aft_right"><pose>-0.072 -0.072 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_mid_left"><pose>0 0.072 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_mid_mid"><pose>0 0 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_mid_right"><pose>0 -0.072 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_fwd_left"><pose>0.072 0.072 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_fwd_mid"><pose>0.072 0 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+      <collision name="b_fwd_right"><pose>0.072 -0.072 0.005 0 0 0</pose><geometry><box><size>0.072 0.072 0.07</size></box></geometry></collision>
+    </link>
+
+    <!-- Демпфування (Фоссен), body frame, у точці base_link (= ЦМ). Ті самі числа, що в pv_model.py:
+         surge X_U, X_UU; sway Y_V, Y_VV; yaw N_R, N_RR. Течію і N_UR*|u|*r (вали як кіль) додає pv_actuator.py. -->
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name>
+      <xU>-0.3</xU>
+      <xUabsU>-2.2</xUabsU>
+      <yV>-1.0</yV>
+      <yVabsV>-5.0</yVabsV>
+      <!-- heave ~0.6 від критичного: жорсткість rho*g*A ≈ 500 Н/м, маса 1.3 кг -->
+      <zW>-30.0</zW>
+      <kP>-0.15</kP>
+      <mQ>-0.15</mQ>
+      <nR>-0.005</nR>
+      <nRabsR>-0.01</nRabsR>
+    </plugin>
+
+    <!-- Ground truth: /model/pool_boat/odometry, без шуму -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

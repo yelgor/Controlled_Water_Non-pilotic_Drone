@@ -43,6 +43,12 @@ def zigzag(size):
     return there + back, True
 
 
+def rth_outbound(size):
+    """Маршрут "туди" для режиму rth катера: ~60 м ходу, потім pv_controller.py сам веде катер назад до старту."""
+    k = size / 10
+    return [(15 * k, 0, 1, 1.0), (25 * k, 8 * k, 1, 1.0), (25 * k, 22 * k, 1, 1.0), (10 * k, 25 * k, 1, 1.0)], False
+
+
 def fwd_back(size):
     """Пряма вперед на size м, потім назад кормою вперед (без розвороту), далі по колу."""
     return [(size, 0, 1, 1.0), (0, 0, -1, 0.7)], True
@@ -78,6 +84,7 @@ MODES = {
     'figure8': figure8,
     'zigzag': zigzag,
     'fwd_back': fwd_back,
+    'rth': rth_outbound,
 }
 
 

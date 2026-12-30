@@ -1,0 +1,63 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+    Tree Height: 300
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Сітка 5 м
+      Enabled: true
+      Cell Size: 5
+      Plane Cell Count: 20
+      Color: 70; 110; 150
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: Справжній шлях (Gazebo)
+      Enabled: true
+      Topic:
+        Value: /pool_boat/viz/path_gt
+      Color: 255; 255; 255
+      Line Style: Billboards
+      Line Width: 0.15
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Name: EKF (IMU + GPS)
+      Enabled: true
+      Topic:
+        Value: /pool_boat/viz/path_kf
+      Color: 40; 120; 240
+      Line Style: Billboards
+      Line Width: 0.12
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: GPS, маршрут, дім, корпус
+      Enabled: true
+      Topic:
+        Value: /pool_boat/viz/markers
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 18; 40; 66
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 14
+      X: 12
+      Y: 12
+      Angle: 0
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Height: 900
+  Width: 1100
+  X: 0
+  Y: 0
