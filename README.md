@@ -82,7 +82,9 @@ GPS у басейні марний, тому пробували камеру т�
 | [`simulation/`](simulation) | Gazebo Sim 8 + ROS 2 Jazzy: модель, EKF, PID, маршрути, результати |
 | [`experiments/`](experiments) | тести IMU і GPS, локалізація камерою |
 | [`archive/`](archive) | ранні прошивки й тести |
-| [`docs/`](docs) | [прив'язка пульта TX12 до приймача ELRS](docs/bind_elrs_tx12.pdf) |
+| [`docs/`](docs) | [звіт](docs/report.pdf), [прив'язка пульта TX12 до приймача ELRS](docs/bind_elrs_tx12.pdf) |
+
+**Повний звіт: [`docs/report.pdf`](docs/report.pdf)** (8 сторінок).
 
 Детальний опис системи: [`project-overview-for-report.md`](1-lake-boat/docs/project-overview-for-report.md) (перший катер)
 і [`3-pool-boat/README.md`](3-pool-boat/README.md) (поповка).
