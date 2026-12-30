@@ -4,12 +4,12 @@
 розвороту й повернення. У репозиторії — три наші катери, симуляція, експерименти з сенсорами
 і результати тестів на воді, на льоду й у басейні.
 
-> **In English.** An autonomous surface boat built on ESP32-S3 by a student team. We built three craft: an air-propeller
+> **In English.** An autonomous surface boat built on ESP32-S3 by a student team at the Ukrainian Catholic University (Lviv). We built three craft: an air-propeller
 > boat for a lake, an ice sled after the lake froze, and a twin-propeller boat with differential thrust for a pool. We wrote the
 > firmware with PID heading hold and Kalman-filtered heading, simulated the boat in Gazebo + ROS 2, and tested it
 > on a lake, on ice and in a pool. Best heading hold: 2.2° mean error over a 6 s run.
 
-**Команда КВН:** Владислав Ткачук, Назар Рожко, Захар Колодчак, Матвій Піх.
+**Команда КВН:** Владислав Ткачук, Назар Рожко, Захар Колодчак, Матвій Піх. Український католицький університет, Львів.
 
 ## Історія в трьох актах
 
@@ -18,8 +18,8 @@
 | ![Перший катер](1-lake-boat/docs/img/boat.jpg) | ![Льодовка](2-ice-boat/img/ice_test.jpg) | ![Поповка](3-pool-boat/docs/img/boat.png) |
 | Повітряний пропелер, який повертає серво | Та сама схема в новому корпусі для льоду | Два гвинти під водою, поворот різницею тяги |
 
-**Акт 1. Перший катер.** Почали з ручного керування з пульта, потім додали GPS, компас, запис логів
-і PID, який тримає курс. Тестували на озері. Далі планували автоповернення, але озеро замерзло.
+**Акт 1. Перший катер.** Почали з ручного керування з пульта, перше випробування було у фонтані. Потім додали GPS, компас, запис логів
+і PID, який тримає курс. З цим тестували на озері. Далі планували автоповернення, але озеро замерзло.
 
 **Акт 2. Льодовка.** Зробили корпус, який ковзає по льоду. Маршрут вона проїхала, але датчики накопичили велику похибку,
 а через інерцію нею було важко керувати.
